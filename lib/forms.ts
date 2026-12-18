@@ -149,14 +149,20 @@ export function validateLead<K extends LeadKind>(
       if (p.caslConsent === false) errors.caslConsent = "Please confirm you’d like to receive emails.";
       break;
     case "interest":
+      requireText("name", "your name");
       requireEmail();
       requireText("programSlug", "the programme you are interested in");
       break;
   }
 
-  // Phone is optional on every form, but a value the person did give must be real.
-  if (!isBlank(p.phone) && !isValidPhoneNumber(String(p.phone))) {
-    errors.phone = "Enter a valid phone number, or leave it blank.";
+  // Phone is required on every form that shows the field (all but newsletter),
+  // and whatever is given must be a real number.
+  if (kind !== "newsletter") {
+    if (isBlank(p.phone)) errors.phone = "Enter your phone number.";
+    else if (!isValidPhoneNumber(String(p.phone)))
+      errors.phone = "Enter a valid phone number, including the country code.";
+  } else if (!isBlank(p.phone) && !isValidPhoneNumber(String(p.phone))) {
+    errors.phone = "Enter a valid phone number.";
   }
 
   return errors;

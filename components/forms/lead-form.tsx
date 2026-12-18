@@ -264,7 +264,8 @@ export function LeadForm<K extends LeadKind>({
           <PhoneField
             name="phone"
             label="Phone"
-            hint="Only if you'd like a call or WhatsApp update."
+            required
+            hint="We'll use this for a call or WhatsApp update."
             error={errors.phone}
           />
           <SelectField
@@ -284,7 +285,8 @@ export function LeadForm<K extends LeadKind>({
           <PhoneField
             name="phone"
             label="Phone"
-            hint="Only if you'd like a call or WhatsApp update."
+            required
+            hint="We'll use this for a call or WhatsApp update."
             error={errors.phone}
           />
           <SelectField
@@ -311,7 +313,8 @@ export function LeadForm<K extends LeadKind>({
           <PhoneField
             name="phone"
             label="Phone"
-            hint="Only if you'd like a call or WhatsApp update."
+            required
+            hint="We'll use this for a call or WhatsApp update."
             error={errors.phone}
           />
           <SelectField
@@ -333,7 +336,8 @@ export function LeadForm<K extends LeadKind>({
           <PhoneField
             name="phone"
             label="Phone"
-            hint="Only if you'd like a call or WhatsApp update."
+            required
+            hint="We'll use this for a call or WhatsApp update."
             error={errors.phone}
           />
           <TextField
@@ -359,12 +363,13 @@ export function LeadForm<K extends LeadKind>({
 
       {kind === "interest" && (
         <>
-          <TextField name="name" label="Name" autoComplete="name" error={errors.name} />
+          <TextField name="name" label="Name" required autoComplete="name" error={errors.name} />
           <TextField name="email" label="Email" type="email" required autoComplete="email" error={errors.email} />
           <PhoneField
             name="phone"
             label="Phone"
-            hint="Only if you'd like a call or WhatsApp update."
+            required
+            hint="We'll use this for a call or WhatsApp update."
             error={errors.phone}
           />
           {showCourseHidden ? (

@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { Check, ChevronDown, CircleAlert } from "lucide-react";
+import { isValidPhoneNumber } from "libphonenumber-js";
 import type { Country } from "react-phone-number-input";
 
 import { Input } from "@/components/ui/input";
@@ -133,6 +134,7 @@ export function PhoneField({
   const uid = React.useId();
   const id = `${uid}-${name}`;
   const [value, setValue] = React.useState<string | undefined>(undefined);
+  const [touched, setTouched] = React.useState(false);
   const wrapperRef = React.useRef<HTMLDivElement>(null);
 
   // Clear the number when the parent form is reset.
@@ -140,10 +142,22 @@ export function PhoneField({
     const form = wrapperRef.current?.closest("form");
     if (!form) return;
 
-    const handleReset = () => setValue(undefined);
+    const handleReset = () => {
+      setValue(undefined);
+      setTouched(false);
+    };
     form.addEventListener("reset", handleReset);
     return () => form.removeEventListener("reset", handleReset);
   }, []);
+
+  // Live check once the person has typed or left the field; the submit-time
+  // error from the parent still wins.
+  let liveError: string | undefined;
+  if (touched) {
+    if (!value) liveError = required ? "Enter your phone number." : undefined;
+    else if (!isValidPhoneNumber(value))
+      liveError = "Enter a valid phone number, including the country code.";
+  }
 
   return (
     <FieldShell
@@ -151,16 +165,20 @@ export function PhoneField({
       label={label}
       required={required}
       hint={hint}
-      error={error}
+      error={touched ? liveError : error}
       className={className}
     >
       {(aria) => (
-        <div ref={wrapperRef}>
+        <div ref={wrapperRef} onBlur={() => setTouched(true)}>
           <PhoneInput
             {...aria}
             defaultCountry={defaultCountry}
+            limitMaxLength
             value={value}
-            onChange={setValue}
+            onChange={(v) => {
+              setValue(v);
+              if (v) setTouched(true);
+            }}
           />
           <input type="hidden" name={name} value={value ?? ""} />
         </div>
