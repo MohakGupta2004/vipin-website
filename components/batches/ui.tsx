@@ -28,7 +28,7 @@ const dotTone: Record<StatusDisplay["tone"], string> = {
   muted: "bg-border-strong",
 }
 
-/** Quiet status label with a coloured dot (Registration Open / Date Tentative / Date TBA). */
+/** Quiet status label with a coloured dot (Registration Open / Date Tentative / Coming Soon). */
 export function StatusPill({ cohort, className }: { cohort: Cohort; className?: string }) {
   const s = statusDisplay(cohort)
   return (

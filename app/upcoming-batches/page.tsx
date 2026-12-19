@@ -56,7 +56,7 @@ export default function UpcomingBatchesPage() {
             {...rise(2)}
             className="vg-rise mx-auto mt-6 max-w-[42ch] text-lg leading-[1.55] text-pretty text-muted-foreground sm:text-[1.3125rem]"
           >
-            Browse upcoming live exam prep classes. View confirmed schedules or join the interest list for future batches.
+            Browse upcoming live exam prep classes. View confirmed schedules or register your interest in future batches.
           </p>
           <div
             {...rise(3)}
@@ -84,7 +84,7 @@ export default function UpcomingBatchesPage() {
       <section id="find-batch" aria-labelledby="find-heading" className="scroll-mt-20 bg-[#f5f5f7] py-20 sm:py-28">
         <div className="container-site">
           <Reveal className="max-w-2xl">
-            <p className="text-[0.9375rem] font-semibold text-muted-foreground">Live group classes</p>
+            <p className="text-[0.9375rem] font-semibold text-muted-foreground">Explore Group Classes</p>
             <h2
               id="find-heading"
               className="mt-2 font-heading text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.04em] text-heading sm:text-5xl"
@@ -94,7 +94,7 @@ export default function UpcomingBatchesPage() {
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               Filter by exam or schedule. Can&apos;t find a suitable batch?{" "}
               <Link href="/contact" className="text-link underline-offset-4 hover:underline">
-                Join the interest list.
+                Register your interest.
               </Link>
             </p>
           </Reveal>
@@ -129,7 +129,7 @@ export default function UpcomingBatchesPage() {
               <div className="flex h-full flex-col rounded-section max-sm:rounded-panel bg-white p-6 shadow-[0_0_0_1px_rgb(0_0_0/0.05)] sm:p-10 lg:p-12">
                 <p className="text-[0.9375rem] font-semibold text-muted-foreground">Explore before you enroll</p>
                 <h2 className="mt-2 font-heading text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.03em] text-heading sm:text-[2rem]">
-                  Explore the Learning App
+                  Explore the Learning Platform
                 </h2>
                 <p className="mt-4 max-w-[40ch] text-[1.0625rem] leading-relaxed text-muted-foreground">
                   Revision notes, practice tests, mock exams and recorded sessions.
@@ -176,7 +176,7 @@ function Spotlight({ cohort }: { cohort: Cohort }) {
     >
       <div className="order-2 p-7 sm:p-10 lg:order-1 lg:p-14">
         <div className="flex flex-wrap items-center gap-3">
-          <p className="text-[0.9375rem] font-semibold text-muted-foreground">Next group batch</p>
+          <p className="text-[0.9375rem] font-semibold text-muted-foreground">Upcoming group classes</p>
           <StatusPill cohort={cohort} />
         </div>
         <h2
@@ -189,11 +189,11 @@ function Spotlight({ cohort }: { cohort: Cohort }) {
 
         <dl className="mt-8 grid max-w-2xl gap-x-10 gap-y-5 border-t border-black/[0.06] pt-6 sm:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
           <div>
-            <dt className="text-xs text-muted-foreground">Class days &amp; time</dt>
+            <dt className="text-xs text-muted-foreground">Class Schedule</dt>
             <dd className="mt-1 text-[1.0625rem] text-heading">{cohortTimingLabel(cohort)}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Sessions</dt>
+            <dt className="text-xs text-muted-foreground">Class Format</dt>
             <dd className="mt-1 text-[1.0625rem] text-heading">{cohort.duration}</dd>
           </div>
         </dl>

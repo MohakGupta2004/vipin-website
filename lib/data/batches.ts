@@ -42,7 +42,7 @@ export type BatchCourse = {
 export type CohortFormat = "Weekday" | "Weekend" | "TBA"
 /**
  * Client CMS statuses: draft, tentative, open, full, closed, completed.
- * "interest" (from the prototype config) = no date yet, interest list open; it displays as "Date TBA".
+ * "interest" (from the prototype config) = no date yet, interest list open; it displays as "Coming Soon".
  */
 export type CohortStatus = "draft" | "tentative" | "open" | "full" | "closed" | "completed" | "interest"
 export type Cohort = {
@@ -125,7 +125,7 @@ export const cohorts: Cohort[] = [
     format: "TBA",
     duration: "9 live sessions | 18 hours",
     status: "interest",
-    tag: "Interest list open",
+    tag: "Accepting Enquiries",
     note: "Express interest to be notified when the schedule is announced.",
     published: true,
     deliveryFormat: "group",
@@ -140,7 +140,7 @@ export const cohorts: Cohort[] = [
     format: "TBA",
     duration: "11 live sessions | 22 hours",
     status: "interest",
-    tag: "Interest list open",
+    tag: "Accepting Enquiries",
     note: "Express interest to be notified when the schedule is announced.",
     published: true,
     deliveryFormat: "group",
@@ -204,7 +204,7 @@ export const statusToneClass: Record<StatusDisplay["tone"], string> = {
   muted: "bg-surface-2 text-muted-foreground",
 }
 
-/** Client labels: Date confirmed / Register Now, Date Tentative / Register Your Interest, Schedule coming soon / Join Interest List. */
+/** Client labels: Date confirmed / Register Now, Date Tentative / Register Your Interest, Coming Soon / Register Your Interest. */
 export function statusDisplay(c: Cohort): StatusDisplay {
   switch (c.status) {
     case "open":
@@ -214,9 +214,9 @@ export function statusDisplay(c: Cohort): StatusDisplay {
     case "full":
       return { label: "Full", action: "Join Waitlist", tone: "muted" }
     case "closed":
-      return { label: "Registration Closed", action: "Join Interest List", tone: "muted" }
+      return { label: "Registration Closed", action: "Register Your Interest", tone: "muted" }
     default:
-      return { label: "Schedule coming soon", action: "Join Interest List", tone: "neutral" }
+      return { label: "Coming Soon", action: "Register Your Interest", tone: "neutral" }
   }
 }
 

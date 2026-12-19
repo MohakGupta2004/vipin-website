@@ -177,8 +177,8 @@ function BatchRow({ cohort, index }: { cohort: Cohort; index: number }) {
   const s = statusDisplay(cohort)
   const specs = [
     { label: "Start date", value: cohortDateLabel(cohort), strong: Boolean(cohort.start) },
-    { label: "Class days & time", value: cohortTimingLabel(cohort) },
-    { label: "Sessions", value: cohort.duration },
+    { label: "Class Schedule", value: cohortTimingLabel(cohort) },
+    { label: "Class Format", value: cohort.duration },
   ]
   return (
     <li
@@ -367,7 +367,7 @@ export function BatchFinder({ cohorts }: { cohorts: Cohort[] }) {
               { value: "all", label: "Any Schedule", short: "Any" },
               { value: "Weekday", label: "Weekday" },
               { value: "Weekend", label: "Weekend" },
-              { value: "TBA", label: "TBA" },
+              { value: "TBA", label: "To Be Confirmed", short: "TBC" },
             ]}
           />
           <Segmented
@@ -378,7 +378,7 @@ export function BatchFinder({ cohorts }: { cohorts: Cohort[] }) {
             options={[
               { value: "all", label: "All Batches", short: "All" },
               { value: "dated", label: "Confirmed dates", short: "Confirmed" },
-              { value: "tba", label: "Coming soon" },
+              { value: "tba", label: "Coming Soon" },
             ]}
           />
         </div>
@@ -415,11 +415,11 @@ export function BatchFinder({ cohorts }: { cohorts: Cohort[] }) {
         <div className="vg-rise rounded-panel sm:rounded-section bg-white px-6 py-16 text-center shadow-[0_0_0_1px_rgb(0_0_0/0.05)]">
           <p className="font-heading text-xl font-semibold tracking-[-0.02em] text-heading">No batches match these filters</p>
           <p className="mx-auto mt-2 max-w-[44ch] text-[0.9375rem] text-muted-foreground">
-            Don&apos;t see your preferred batch? Join the interest list and we will email you when one opens.
+            Don&apos;t see your preferred batch? Register your interest and we will email you when one opens.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
             <Link href="/contact" className={primaryPill()}>
-              Join Interest List
+              Register Your Interest
               <ArrowUpRight aria-hidden="true" strokeWidth={2} className={cn("size-4", nudge)} />
             </Link>
             <button type="button" onClick={reset} className={textLink}>
