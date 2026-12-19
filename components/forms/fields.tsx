@@ -121,7 +121,7 @@ export function TextField({
   );
 }
 
-/** Optional phone number with a country picker. Submits an E.164 string or "". */
+/** Phone number with a country picker. Submits an E.164 string or "". */
 export function PhoneField({
   name,
   label,

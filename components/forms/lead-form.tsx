@@ -342,7 +342,13 @@ export function LeadForm<K extends LeadKind>({
             <TextField name="name" label="Full name" required autoComplete="name" error={errors.name} />
             <TextField name="email" label="Email" type="email" required autoComplete="email" error={errors.email} />
           </div>
-          <PhoneField name="phone" label="Phone" error={errors.phone} />
+          <PhoneField
+            name="phone"
+            label="Phone"
+            required
+            hint="We'll use this for a call or WhatsApp update."
+            error={errors.phone}
+          />
           <SelectField
             name="courseSlug"
             label="Course"

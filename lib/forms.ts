@@ -155,14 +155,11 @@ export function validateLead<K extends LeadKind>(
       break;
   }
 
-  // Phone is required on every form that shows the field, except contact (optional)
-  // and newsletter (no field). Whatever is given must be a real number.
-  if (kind !== "newsletter" && kind !== "contact") {
+  // Phone is required on every form that shows the field (all but newsletter).
+  if (kind !== "newsletter") {
     if (isBlank(p.phone)) errors.phone = "Enter your phone number.";
     else if (!isValidPhoneNumber(String(p.phone)))
       errors.phone = "Enter a valid phone number, including the country code.";
-  } else if (!isBlank(p.phone) && !isValidPhoneNumber(String(p.phone))) {
-    errors.phone = "Enter a valid phone number.";
   }
 
   return errors;
