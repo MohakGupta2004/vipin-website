@@ -52,7 +52,7 @@ export type ContactLead = WithConsent & {
   email: string;
   phone?: string;
   courseSlug?: string;
-  message: string;
+  message?: string;
 };
 
 export type FirmsLead = WithConsent & {
@@ -133,7 +133,7 @@ export function validateLead<K extends LeadKind>(
     case "contact":
       requireText("name", "your name");
       requireEmail();
-      requireText("message", "a message");
+      requireText("courseSlug", "the course you are asking about");
       break;
     case "firms":
       requireText("companyName", "your company name");
@@ -155,9 +155,9 @@ export function validateLead<K extends LeadKind>(
       break;
   }
 
-  // Phone is required on every form that shows the field (all but newsletter),
-  // and whatever is given must be a real number.
-  if (kind !== "newsletter") {
+  // Phone is required on every form that shows the field, except contact (optional)
+  // and newsletter (no field). Whatever is given must be a real number.
+  if (kind !== "newsletter" && kind !== "contact") {
     if (isBlank(p.phone)) errors.phone = "Enter your phone number.";
     else if (!isValidPhoneNumber(String(p.phone)))
       errors.phone = "Enter a valid phone number, including the country code.";

@@ -6,6 +6,8 @@ import { getCourse, staticParamsFor } from "@/lib/data/courses";
 import { buildMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
+// Re-check hourly so a batch leaves the page once its start date passes.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return staticParamsFor("securities");

@@ -14,6 +14,7 @@ import {
   type LeadPayloadMap,
 } from "@/lib/forms";
 import { siteConfig } from "@/lib/site-config";
+import { withCampaign } from "@/lib/tracking";
 import { cn } from "@/lib/utils";
 
 import {
@@ -41,12 +42,30 @@ export type LeadFormProps<K extends LeadKind> = {
   successMessage?: string;
   onSuccess?: () => void;
   className?: string;
+  /** `contact` only: preselected "What are you looking for?" value. */
+  defaultLookingFor?: string;
+  /** `contact` only: told when the course changes. */
+  onCourseChange?: (slug: string) => void;
+  /** `contact` only: request context put above the person's message, so whoever reads the lead sees it. */
+  messageContext?: string;
 };
 
 const courseOptions: SelectOption[] = courses.map((c) => ({
   value: c.slug,
   label: `${c.code}: ${c.name}`,
 }));
+
+/** `contact` form: every course, plus a way out for people who have not chosen one. */
+const contactCourseOptions: SelectOption[] = [
+  ...courses.map((c) => ({ value: c.slug, label: `${c.code} – ${c.name}` })),
+  { value: "general", label: "Not sure / General enquiry" },
+];
+
+export const lookingForOptions: SelectOption[] = [
+  { value: "group", label: "Group coaching" },
+  { value: "one-to-one", label: "One-to-one coaching" },
+  { value: "general", label: "General enquiry" },
+];
 
 const interestOptions: SelectOption[] = [
   ...courseOptions,
@@ -182,6 +201,9 @@ export function LeadForm<K extends LeadKind>({
   successMessage,
   onSuccess,
   className,
+  defaultLookingFor,
+  onCourseChange,
+  messageContext,
 }: LeadFormProps<K>) {
   const [status, setStatus] = React.useState<Status>("idle");
   const [errors, setErrors] = React.useState<FieldErrors>({});
@@ -197,7 +219,15 @@ export function LeadForm<K extends LeadKind>({
     e.preventDefault();
     if (status === "submitting") return;
     const form = e.currentTarget;
-    const payload = readPayload(kind, new FormData(form), { courseSlug, sourcePath });
+    const fd = new FormData(form);
+    const payload = readPayload(kind, fd, { courseSlug, sourcePath });
+    if (kind === "contact") {
+      const contact = payload as Partial<LeadPayloadMap["contact"]>;
+      const looking = lookingForOptions.find((o) => o.value === str(fd, "lookingFor"))?.label;
+      const context = [messageContext, looking].filter(Boolean).join(" · ");
+      contact.message = [context && `[${context}]`, contact.message].filter(Boolean).join("\n");
+      contact.sourcePath = withCampaign(sourcePath ?? "/contact");
+    }
     const found = validateLead(kind, payload);
     setErrors(found);
 
@@ -308,23 +338,27 @@ export function LeadForm<K extends LeadKind>({
 
       {kind === "contact" && (
         <>
-          <TextField name="name" label="Name" required autoComplete="name" error={errors.name} />
-          <TextField name="email" label="Email" type="email" required autoComplete="email" error={errors.email} />
-          <PhoneField
-            name="phone"
-            label="Phone"
-            required
-            hint="We'll use this for a call or WhatsApp update."
-            error={errors.phone}
-          />
+          <div className="grid gap-6 sm:grid-cols-2 sm:gap-4">
+            <TextField name="name" label="Full name" required autoComplete="name" error={errors.name} />
+            <TextField name="email" label="Email" type="email" required autoComplete="email" error={errors.email} />
+          </div>
+          <PhoneField name="phone" label="Phone" error={errors.phone} />
           <SelectField
             name="courseSlug"
-            label="Course you are asking about"
-            options={courseOptions}
+            label="Course"
+            required
+            options={contactCourseOptions}
             defaultValue={courseSlug}
+            onValueChange={onCourseChange}
             error={errors.courseSlug}
           />
-          <TextAreaField name="message" label="Message" required error={errors.message} />
+          <SelectField
+            name="lookingFor"
+            label="What are you looking for?"
+            options={lookingForOptions}
+            defaultValue={defaultLookingFor}
+          />
+          <TextAreaField name="message" label="Message" rows={4} error={errors.message} />
         </>
       )}
 
@@ -386,7 +420,9 @@ export function LeadForm<K extends LeadKind>({
         </>
       )}
 
-      <ConsentCheckbox required={kind === "newsletter"} error={errors.caslConsent} />
+      <ConsentCheckbox required={kind === "newsletter"} error={errors.caslConsent}>
+        {kind === "contact" ? "Email me exam tips and batch updates. Optional; unsubscribe at any time." : undefined}
+      </ConsentCheckbox>
 
       <div aria-hidden="true" className="sr-only">
         <label>
@@ -426,7 +462,11 @@ export function LeadForm<K extends LeadKind>({
         disabled={submitting}
         aria-disabled={submitting}
         aria-busy={submitting}
-        className={cn(kind === "newsletter" ? primaryButton : ctaButton, "w-full gap-2 sm:w-auto sm:min-w-48")}
+        className={cn(
+          kind === "newsletter" ? primaryButton : ctaButton,
+          "w-full gap-2",
+          kind !== "contact" && "sm:w-auto sm:min-w-48",
+        )}
       >
         {submitting ? (
           <>

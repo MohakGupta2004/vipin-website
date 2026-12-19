@@ -1,4 +1,4 @@
-import { statusDisplay, type Cohort, type StatusDisplay } from "@/lib/data/batches"
+import { statusDisplay, statusToneClass, type Cohort } from "@/lib/data/batches"
 import { cn } from "@/lib/utils"
 
 /* Shared, server-safe styles for the batches page (used by the server page and the client finder). */
@@ -21,24 +21,17 @@ export function primaryPill(extra?: string) {
   )
 }
 
-const dotTone: Record<StatusDisplay["tone"], string> = {
-  success: "bg-[#1f9d55]",
-  warning: "bg-[#e0901b]",
-  neutral: "bg-primary",
-  muted: "bg-border-strong",
-}
-
-/** Quiet status label with a coloured dot (Registration Open / Date Tentative / Coming Soon). */
+/** Status label (Date confirmed / Date Tentative / Schedule coming soon). Green only for confirmed dates. */
 export function StatusPill({ cohort, className }: { cohort: Cohort; className?: string }) {
   const s = statusDisplay(cohort)
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-black/[0.04] py-1 pr-2.5 pl-2 text-xs font-medium whitespace-nowrap text-heading",
+        "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap",
+        s.tone === "success" || s.tone === "warning" ? statusToneClass[s.tone] : "bg-surface-2 text-heading",
         className
       )}
     >
-      <span aria-hidden="true" className={cn("size-1.5 rounded-full", dotTone[s.tone])} />
       {s.label}
     </span>
   )

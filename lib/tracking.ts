@@ -14,6 +14,24 @@ export const FINGERPRINT_KEY = "vg_fingerprint";
 export const COOKIE_DAYS = 365;
 export const SESSION_IDLE_MS = 30 * 60 * 1000;
 
+const CAMPAIGN_KEY = "vg_campaign";
+const CAMPAIGN_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+
+/** Keeps the landing page's utm_* values for this tab, so a form on a later page can still report them. */
+export function rememberCampaign(): void {
+  const found = new URLSearchParams();
+  new URLSearchParams(window.location.search).forEach((value, key) => {
+    if (CAMPAIGN_PARAMS.includes(key)) found.set(key, value.slice(0, 60));
+  });
+  if (found.size) sessionStorage.setItem(CAMPAIGN_KEY, found.toString());
+}
+
+/** `path` with the remembered campaign appended. */
+export function withCampaign(path: string): string {
+  const campaign = typeof window === "undefined" ? "" : sessionStorage.getItem(CAMPAIGN_KEY);
+  return campaign ? `${path}${path.includes("?") ? "&" : "?"}${campaign}` : path;
+}
+
 export function readCookie(name: string): string {
   if (typeof document === "undefined") {
     return "";

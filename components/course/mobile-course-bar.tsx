@@ -10,7 +10,17 @@ import { cn } from "@/lib/utils";
  * Bottom bar on small screens. Hidden while the inline price box is visible
  * (IntersectionObserver on #price-box, not scroll position).
  */
-export function MobileCourseBar({ code, feeLabel, signupHref }: { code: string; feeLabel: string; signupHref: string }) {
+export function MobileCourseBar({
+  code,
+  feeLabel,
+  href,
+  actionLabel = "Sign up free",
+}: {
+  code: string;
+  feeLabel: string;
+  href: string;
+  actionLabel?: string;
+}) {
   const [boxVisible, setBoxVisible] = React.useState(true);
 
   React.useEffect(() => {
@@ -31,11 +41,11 @@ export function MobileCourseBar({ code, feeLabel, signupHref }: { code: string; 
         <span className="text-muted-foreground"> · {feeLabel}</span>
       </p>
       <a
-        href={signupHref}
+        href={href}
         rel="noopener"
         className={cn(buttonVariants(), ctaButton, "h-11 shrink-0 px-5")}
       >
-        Sign up free
+        {actionLabel}
       </a>
     </div>
   );

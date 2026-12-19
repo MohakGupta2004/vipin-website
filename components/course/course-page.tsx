@@ -4,10 +4,12 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs"
 import { JsonLd, courseLd } from "@/components/seo/json-ld"
 import { ArrowLink } from "@/components/ui/arrow-link"
 import { LeadForm } from "@/components/forms/lead-form"
+import { coachingPages } from "@/lib/data/coaching"
 import { getSiblings, nextCohort, type Course } from "@/lib/data/courses"
 import { appUrl } from "@/lib/app-links"
 import { siteConfig } from "@/lib/site-config"
 
+import { CoachingPage } from "./coaching-page"
 import { CourseCard, CourseGrid } from "./course-card"
 import { DiagnosticCta } from "./diagnostic-cta"
 import { ExternalLinkText, FactsTable, type FactRow } from "./facts-table"
@@ -55,12 +57,13 @@ function Section({
 
 export type CoursePageProps = {
   course: Course
-  /** Extra section rendered after "What you'll learn" (e.g. LLQP region matrix). */
-  extras?: React.ReactNode
 }
 
 /** One template for every course page. Data-driven; unknown values render as "Announced soon". */
-export function CoursePage({ course, extras }: CoursePageProps) {
+export function CoursePage({ course }: CoursePageProps) {
+  const coaching = coachingPages[course.slug]
+  if (coaching) return <CoachingPage course={course} page={coaching} />
+
   const c = course
   const siblings = getSiblings(c)
   const cohort = nextCohort(c)
@@ -258,8 +261,6 @@ export function CoursePage({ course, extras }: CoursePageProps) {
             )}
           </Section>
 
-          {extras}
-
           <Section id="career" title={`Where does the ${c.code} apply?`}>
             <p className="max-w-[68ch] text-[17px]">{c.careerUse}</p>
             <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">
@@ -428,7 +429,7 @@ export function CoursePage({ course, extras }: CoursePageProps) {
       <MobileCourseBar
         code={c.code}
         feeLabel={feeLabel}
-        signupHref={appUrl("signup", {
+        href={appUrl("signup", {
           campaign: `course-${c.slug}`,
           content: "mobile-bar",
         })}
