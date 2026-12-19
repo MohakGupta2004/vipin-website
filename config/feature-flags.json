@@ -2,9 +2,9 @@
   "announcementBar": {
     "enabled": true,
     "source": "manual",
-    "id": "ifc-next-group-batch-2026-11-18",
-    "badge": "Next group batch",
-    "message": "IFC Group Class",
+    "id": "live-online-group-coaching",
+    "title": "Live Online Group Coaching",
+    "message": "IFC · CSC · CIRE · LLQP",
     "linkLabel": "View Upcoming Batches",
     "linkHref": "/upcoming-batches",
     "dismissible": false

@@ -87,77 +87,61 @@ export type Cohort = {
 }
 
 export const batchCourses: BatchCourse[] = [
-  { code: "IFC", title: "Investment Funds in Canada", category: "Mutual Funds", summary: "Mutual funds, investments, client needs, and exam preparation.", slug: "ifc" },
+  { code: "IFC", title: "Investment Funds in Canada (IFC)", category: "Mutual Funds", summary: "Mutual funds, investment products, client suitability, and exam preparation.", slug: "ifc" },
   { code: "CSC 1", title: "Canadian Securities Course — Exam 1", category: "Securities", summary: "Economics, financial markets, and investment products.", slug: "csc-1" },
   { code: "CSC 2", title: "Canadian Securities Course — Exam 2", category: "Securities", summary: "Portfolio management, investment analysis, and client-focused advice.", slug: "csc-2" },
-  { code: "CIRE", title: "Canadian Investment Regulatory Exam", category: "CIRO", summary: "Canadian investment regulation, conduct, and professional responsibilities.", slug: "cire" },
+  { code: "CIRE", title: "Canadian Investment Regulatory Exam", category: "CIRO", summary: "Canadian securities markets, investment products, regulation, ethics, and professional conduct.", slug: "cire" },
   { code: "RSE", title: "Retail Securities Exam", category: "CIRO", summary: "Retail investment products, client suitability, and securities knowledge.", slug: "rse" },
-  { code: "LLQP", title: "Life Licence Qualification Program", category: "Insurance", summary: "Life insurance products, client needs, and licensing exam preparation.", slug: "llqp" },
+  { code: "LLQP", title: "Life Licence Qualification Program", category: "Insurance", summary: "Life insurance, accident and sickness insurance, segregated funds, and ethics.", slug: "llqp" },
 ]
 
-// PLACEHOLDER: replace with verified cohorts from the client (or a CMS) before launch.
-// All cohorts below are samples. 18 November was a tentative date previously discussed; the rest are TBA.
+// Content from the client's Upcoming Batches redline (December 2026).
 export const cohorts: Cohort[] = [
   {
-    id: "ifc-wd-2026-11",
+    id: "ifc-we-2027-01",
     course: "IFC",
-    title: "IFC — Weekday Group",
-    start: "2026-11-18",
-    dayLabel: "Wednesday, 18 November 2026",
-    timing: "Wednesdays & Thursdays · Time TBA",
-    format: "Weekday",
-    duration: "10 sessions",
-    status: "tentative",
-    tag: "Start date to be confirmed",
-    note: "Example based on a previously discussed date. Do not publish as confirmed.",
+    title: "IFC - Weekend Batch",
+    start: "2027-01-02",
+    dayLabel: "Jan 2, 2027",
+    timing: "Sat & Sun | 9-11 AM PT / 11 AM-1 PM ET",
+    format: "Weekend",
+    duration: "10 live sessions | 20 hours",
+    status: "open",
+    tag: "Registration open · Full schedule to follow",
+    note: "No checkout URL yet: Register Now goes to the enquiry form.",
     featured: true,
     published: true,
     deliveryFormat: "group",
-    daysOfWeek: ["Wednesday", "Thursday"],
+    daysOfWeek: ["Saturday", "Sunday"],
     numberOfSessions: 10,
-  },
-  {
-    id: "csc1-we",
-    course: "CSC 1",
-    title: "CSC Exam 1 — Weekend Group",
-    start: null,
-    dayLabel: "Date to be announced",
-    timing: "Weekend group · Schedule TBA",
-    format: "Weekend",
-    duration: "Course schedule TBA",
-    status: "interest",
-    tag: "Interest list open",
-    note: "Register interest and receive the schedule when announced.",
-    published: true,
-    deliveryFormat: "group",
   },
   {
     id: "cire-next",
     course: "CIRE",
-    title: "CIRE — Next Group Cohort",
+    title: "CIRE - January Batch",
     start: null,
-    dayLabel: "Date to be announced",
-    timing: "Days and time to be announced",
+    dayLabel: "January 2027 (planned)",
+    timing: "To be announced",
     format: "TBA",
-    duration: "Course schedule TBA",
+    duration: "9 live sessions | 18 hours",
     status: "interest",
     tag: "Interest list open",
-    note: "Express interest to be notified when a cohort is scheduled.",
+    note: "Express interest to be notified when the schedule is announced.",
     published: true,
     deliveryFormat: "group",
   },
   {
     id: "llqp-next",
     course: "LLQP",
-    title: "LLQP — Next Group Cohort",
+    title: "LLQP - January Batch",
     start: null,
-    dayLabel: "Date to be announced",
-    timing: "Days and time to be announced",
+    dayLabel: "January 2027 (planned)",
+    timing: "To be announced",
     format: "TBA",
-    duration: "Course schedule TBA",
+    duration: "11 live sessions | 22 hours",
     status: "interest",
     tag: "Interest list open",
-    note: "Express interest to be notified when a cohort is scheduled.",
+    note: "Express interest to be notified when the schedule is announced.",
     published: true,
     deliveryFormat: "group",
   },
@@ -220,11 +204,11 @@ export const statusToneClass: Record<StatusDisplay["tone"], string> = {
   muted: "bg-surface-2 text-muted-foreground",
 }
 
-/** Client labels: Registration Open / Register Now, Date Tentative / Register Your Interest, Date TBA / Join Interest List. */
+/** Client labels: Date confirmed / Register Now, Date Tentative / Register Your Interest, Schedule coming soon / Join Interest List. */
 export function statusDisplay(c: Cohort): StatusDisplay {
   switch (c.status) {
     case "open":
-      return { label: "Registration Open", action: "Register Now", tone: "success" }
+      return { label: "Date confirmed", action: "Register Now", tone: "success" }
     case "tentative":
       return { label: "Date Tentative", action: "Register Your Interest", tone: "warning" }
     case "full":
@@ -232,7 +216,7 @@ export function statusDisplay(c: Cohort): StatusDisplay {
     case "closed":
       return { label: "Registration Closed", action: "Join Interest List", tone: "muted" }
     default:
-      return { label: "Date TBA", action: "Join Interest List", tone: "neutral" }
+      return { label: "Schedule coming soon", action: "Join Interest List", tone: "neutral" }
   }
 }
 

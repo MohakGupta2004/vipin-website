@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils"
 export const metadata: Metadata = buildMetadata({
   title: "Upcoming Batches: Live Group Exam Coaching",
   description:
-    "See upcoming live group batches for IFC, CSC, CIRE and LLQP with Vipin Garg. Choose a course, check the schedule and register your interest in a few steps.",
+    "See upcoming live group batches for IFC, CIRE and LLQP with Vipin Garg. Choose a course, check the schedule and register your interest in a few steps.",
   path: "/upcoming-batches",
 })
 
@@ -56,8 +56,7 @@ export default function UpcomingBatchesPage() {
             {...rise(2)}
             className="vg-rise mx-auto mt-6 max-w-[42ch] text-lg leading-[1.55] text-pretty text-muted-foreground sm:text-[1.3125rem]"
           >
-            Find your next exam-preparation cohort. See upcoming schedules, choose a course, and register your interest
-            in a few steps.
+            Browse upcoming live exam prep classes. View confirmed schedules or join the interest list for future batches.
           </p>
           <div
             {...rise(3)}
@@ -68,7 +67,7 @@ export default function UpcomingBatchesPage() {
               <ArrowUpRight aria-hidden="true" strokeWidth={2} className={cn("size-4", nudge)} />
             </a>
             <Link href="/find-my-course" className={textLink}>
-              Not Sure Which Exam?
+              Need Help Choosing an Exam?
               <ArrowUpRight aria-hidden="true" strokeWidth={2} className={cn("size-4", nudge)} />
             </Link>
           </div>
@@ -85,7 +84,7 @@ export default function UpcomingBatchesPage() {
       <section id="find-batch" aria-labelledby="find-heading" className="scroll-mt-20 bg-[#f5f5f7] py-20 sm:py-28">
         <div className="container-site">
           <Reveal className="max-w-2xl">
-            <p className="text-[0.9375rem] font-semibold text-muted-foreground">Find a group cohort</p>
+            <p className="text-[0.9375rem] font-semibold text-muted-foreground">Live group classes</p>
             <h2
               id="find-heading"
               className="mt-2 font-heading text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.04em] text-heading sm:text-5xl"
@@ -93,7 +92,7 @@ export default function UpcomingBatchesPage() {
               Find Your Next Batch
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-              Browse by exam or schedule. Don&apos;t see your preferred batch?{" "}
+              Filter by exam or schedule. Can&apos;t find a suitable batch?{" "}
               <Link href="/contact" className="text-link underline-offset-4 hover:underline">
                 Join the interest list.
               </Link>
@@ -120,7 +119,7 @@ export default function UpcomingBatchesPage() {
                     href="/contact"
                     className="group/link inline-flex h-12 items-center gap-1.5 rounded-full bg-white px-6 text-[0.9375rem] font-semibold text-heading transition-[background-color,transform] duration-150 ease-out outline-hidden hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-inverse-link active:scale-[0.97] motion-reduce:transition-none"
                   >
-                    Enquire About Private Coaching
+                    Ask About One-on-One Coaching
                     <ArrowUpRight aria-hidden="true" strokeWidth={2} className={cn("size-4", nudge)} />
                   </Link>
                 </div>
@@ -130,10 +129,10 @@ export default function UpcomingBatchesPage() {
               <div className="flex h-full flex-col rounded-section max-sm:rounded-panel bg-white p-6 shadow-[0_0_0_1px_rgb(0_0_0/0.05)] sm:p-10 lg:p-12">
                 <p className="text-[0.9375rem] font-semibold text-muted-foreground">Explore before you enroll</p>
                 <h2 className="mt-2 font-heading text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.03em] text-heading sm:text-[2rem]">
-                  Take a Look at the Learning Platform
+                  Explore the Learning App
                 </h2>
                 <p className="mt-4 max-w-[40ch] text-[1.0625rem] leading-relaxed text-muted-foreground">
-                  Explore the app for digital study resources, practice questions, and course materials.
+                  Revision notes, practice tests, mock exams and recorded sessions.
                 </p>
                 <div className="mt-auto pt-8">
                   <a
@@ -142,7 +141,7 @@ export default function UpcomingBatchesPage() {
                     rel="noopener"
                     className="group/link inline-flex h-12 items-center gap-1.5 rounded-full px-6 text-[0.9375rem] font-semibold text-heading shadow-[0_0_0_1px_rgb(0_0_0/0.14)] transition-[box-shadow,transform] duration-150 ease-out outline-hidden hover:shadow-[0_0_0_1px_rgb(0_0_0/0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.97] motion-reduce:transition-none"
                   >
-                    Explore Learning Platform
+                    Explore Learning App
                     <span className="sr-only"> (opens in a new tab)</span>
                     <ArrowUpRight
                       aria-hidden="true"

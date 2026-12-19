@@ -46,7 +46,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-[30ch] font-heading text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-heading/90 sm:text-[2rem]">
-              Live exam coaching for Canadian finance licences.
+              Live exam prep for Canadian financial services professionals.
             </p>
             <address className="mt-5 text-[0.8125rem] leading-relaxed text-heading/75 not-italic">
               <span className="block font-semibold text-heading">{siteConfig.name}</span>
@@ -71,7 +71,7 @@ export function Footer() {
 
           <div>
             <h2 className="font-heading text-base! leading-snug font-semibold tracking-[-0.01em] text-heading">
-              Get exam tips and new cohort dates
+              Get exam tips and upcoming batch dates
             </h2>
             <LeadForm kind="newsletter" sourcePath="footer" className="mt-5 max-w-none gap-4" />
           </div>

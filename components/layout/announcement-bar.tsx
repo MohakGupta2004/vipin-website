@@ -44,7 +44,7 @@ export function AnnouncementBar({ announcement }: { announcement: Announcement |
   )
 
   const row =
-    "flex min-h-11 flex-nowrap items-center justify-center gap-x-2.5 py-2 text-center text-[0.8125rem] leading-snug whitespace-nowrap sm:gap-x-3 lg:text-sm"
+    "flex min-h-11 flex-nowrap items-center justify-center gap-x-2 py-2 text-center text-[0.6875rem] leading-snug min-[400px]:text-xs whitespace-nowrap sm:gap-x-3 sm:text-[0.8125rem] lg:text-sm"
 
   return (
     <div className="bg-surface-inverse text-inverse-fg" role="region" aria-label="Announcement">

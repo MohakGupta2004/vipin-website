@@ -377,8 +377,8 @@ export function BatchFinder({ cohorts }: { cohorts: Cohort[] }) {
             className="sm:w-[22rem]"
             options={[
               { value: "all", label: "All Batches", short: "All" },
-              { value: "dated", label: "Date announced", short: "Announced" },
-              { value: "tba", label: "Date TBA" },
+              { value: "dated", label: "Confirmed dates", short: "Confirmed" },
+              { value: "tba", label: "Coming soon" },
             ]}
           />
         </div>
@@ -387,7 +387,7 @@ export function BatchFinder({ cohorts }: { cohorts: Cohort[] }) {
       {/* Count + Reset share one line, so a hidden Reset never leaves a gap. */}
       <div className="mt-6 mb-3 flex min-h-10 items-center justify-between gap-4 px-1">
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {shown.length} {shown.length === 1 ? "batch" : "batches"}
+          {shown.length} upcoming {shown.length === 1 ? "batch" : "batches"}
           {filtered ? (shown.length === 1 ? " matches your filters" : " match your filters") : ""}
         </p>
         <button
