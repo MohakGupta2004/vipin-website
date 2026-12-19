@@ -13,6 +13,7 @@ import {
   type ConsentState,
   readConsentState,
   readCookie,
+  rememberCampaign,
   sha256Hex,
 } from "@/lib/tracking";
 
@@ -67,6 +68,7 @@ export function SiteTracker() {
   // which would send an extra anonymous pageview on every full page load.
   React.useEffect(() => {
     if (!pathname) return;
+    rememberCampaign();
     void sendPageview(pathname, readConsentState());
   }, [pathname]);
 

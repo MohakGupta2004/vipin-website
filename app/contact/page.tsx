@@ -4,8 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 import { VipinPhoto } from "@/components/course/vipin-photo";
 import { PageSection, PageShell } from "@/components/course/page-shell";
 import { FormCard } from "@/components/course/form-card";
-import { LeadForm } from "@/components/forms/lead-form";
-import { findCohort } from "@/lib/data/batches";
+import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { ArrowLink } from "@/components/ui/arrow-link";
+import { courseFor, findCohort, type EnquiryIntent } from "@/lib/data/batches";
+import { getCohorts } from "@/lib/data/batches-source";
 import { getCourse } from "@/lib/data/courses";
 import { buildMetadata } from "@/lib/seo";
 import { appUrl } from "@/lib/app-links";
@@ -18,70 +20,75 @@ export const metadata: Metadata = buildMetadata({
   path: "/contact",
 });
 
-type Props = { searchParams: Promise<{ course?: string | string[]; cohort?: string | string[] }> };
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export default async function ContactPage({ searchParams }: Props) {
   const sp = await searchParams;
-  const raw = Array.isArray(sp.course) ? sp.course[0] : sp.course;
-  const course = raw ? getCourse(raw) : undefined;
-  // Originating cohort (from /upcoming-batches) for lead attribution. Only known ids are kept.
-  const cohort = findCohort(Array.isArray(sp.cohort) ? sp.cohort[0] : sp.cohort);
-  const sourcePath = cohort ? `/upcoming-batches?cohort=${cohort.id}` : "/contact";
+  // Only known ids are kept; never echo free text from the URL.
+  const cohorts = await getCohorts();
+  const cohort = findCohort(cohorts, one(sp.cohort));
+  const slug = one(sp.course) ?? (cohort ? courseFor(cohort)?.slug : undefined);
+  const course = slug ? getCourse(slug) : undefined;
+  const rawIntent = one(sp.intent);
+  const intent: EnquiryIntent = rawIntent === "register" || rawIntent === "interest" ? rawIntent : "enquiry";
+  const lookingFor = one(sp.coaching) === "one-to-one" ? ("one-to-one" as const) : undefined;
   const { email, phone, whatsapp, responseTime } = siteConfig.contact;
 
   return (
     <PageShell
       crumbs={[{ name: "Contact", href: "/contact" }]}
-      title={course ? `Talk to Vipin about the ${course.code}` : "Talk to Vipin"}
-      lead="Explore your course, understand the requirements and confirm your coaching arrangements before you enroll."
+      title="Talk to Vipin"
+      lead="Let’s discuss your exam, your study progress and the coaching option that works for you."
     >
-      <PageSection tone="band">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="min-w-0 lg:col-span-7">
-            {cohort ? (
-              <p className="mb-4 inline-flex rounded-full bg-white px-3.5 py-1.5 text-sm text-heading shadow-[0_0_0_1px_rgb(0_0_0/0.06)]">
-                About: <span className="ml-1 font-semibold">{cohort.title}</span>
-              </p>
-            ) : null}
-            <p className="mb-6 max-w-[60ch] text-[17px] text-muted-foreground">
-              Have your examination name, target exam date and availability ready when discussing coaching.
-            </p>
+      <PageSection tone="band" className="max-sm:py-10 lg:py-12">
+        {/* Phones: form first, then the profile. Desktop: profile left, form right. */}
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+          <div className="min-w-0 lg:col-span-8 lg:col-start-5 lg:row-start-1">
             <FormCard>
-              <LeadForm kind="contact" courseSlug={course?.slug} sourcePath={sourcePath} />
+              <EnquiryForm
+                key={`${course?.slug}-${cohort?.id}-${intent}-${lookingFor}`}
+                courseSlug={course?.slug}
+                cohortId={cohort?.id}
+                cohorts={cohorts}
+                intent={intent}
+                lookingFor={lookingFor}
+              />
             </FormCard>
           </div>
-          <aside className="min-w-0 lg:col-span-4 lg:col-start-9" aria-label="Contact details">
-            <div className="mb-6 flex items-center gap-4">
-              <VipinPhoto size={72} />
-              <p className="text-[15px]">
-                <span className="font-semibold text-heading">Vipin Garg</span>
-                <span className="block text-sm text-muted-foreground">Founder &amp; Instructor</span>
+          <aside className="min-w-0 lg:col-span-4 lg:col-start-1 lg:row-start-1" aria-label="About Vipin and contact details">
+            <FormCard>
+              <VipinPhoto size={140} priority />
+              <h2 className="mt-5 text-[1.625rem]">{siteConfig.instructor.name}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{siteConfig.instructor.role}</p>
+              <p className="mt-4 text-[15px]">
+                I help candidates prepare for Canadian financial certification exams through live classes and practical
+                exam-focused learning.
               </p>
-            </div>
-            <h2 className="text-[1.375rem]">Contact details</h2>
-            {/* PLACEHOLDER: confirmed contact details shown here — see lib/site-config.ts contact */}
-            <ul className="mt-4 divide-y divide-black/[0.06] overflow-hidden rounded-panel bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.06)]">
-              <ContactRow label="Email" value={email} href={`mailto:${email}`} />
-              {phone ? <ContactRow label="Phone" value={phone} href={`tel:${phone.replace(/\s/g, "")}`} /> : null}
-              {whatsapp ? <ContactRow label="WhatsApp" value="Message on WhatsApp" href={whatsapp} external /> : null}
-            </ul>
-            {responseTime ? <p className="mt-3 px-1 text-[15px] text-muted-foreground">{responseTime}</p> : null}
-            <p className="mt-6 text-sm text-muted-foreground">
-              Already a student?{" "}
-              <a href={appUrl("login", { campaign: "contact" })} className="text-link underline underline-offset-4">
-                Log in to the learning app
-              </a>
-              .
-            </p>
+
+              <h3 className="mt-6 border-t border-black/[0.08] pt-5">Get in touch</h3>
+              <dl className="mt-3 space-y-4 text-[15px]">
+                <ContactItem label="Email" value={email} href={`mailto:${email}`} />
+                {phone ? <ContactItem label="Phone" value={phone} href={`tel:${phone.replace(/\s/g, "")}`} /> : null}
+                {whatsapp ? <ContactItem label="WhatsApp" value="Message on WhatsApp" href={whatsapp} external /> : null}
+              </dl>
+              {responseTime ? <p className="mt-3 text-[15px] text-muted-foreground">{responseTime}</p> : null}
+
+              <div className="mt-6 border-t border-black/[0.08] pt-4">
+                <p className="text-sm font-semibold text-heading">Already a student?</p>
+                <ArrowLink href={appUrl("login", { campaign: "contact" })}>Log in to the learning app</ArrowLink>
+              </div>
+            </FormCard>
           </aside>
         </div>
+        <ArrowLink href="/upcoming-batches" className="mt-6">View Upcoming Batches</ArrowLink>
       </PageSection>
     </PageShell>
   );
 }
 
-/** One row of the grouped contact list: 52px tall, label left, value right, arrow when it leaves the site. */
-function ContactRow({
+function ContactItem({
   label,
   value,
   href,
@@ -93,28 +100,24 @@ function ContactRow({
   external?: boolean;
 }) {
   return (
-    <li>
-      <a
-        href={href}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noopener" : undefined}
-        className="group flex min-h-[3.25rem] items-center justify-between gap-4 px-4 py-2 text-[15px] outline-hidden hover:bg-[#fbfbfd] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
-      >
-        <span className="shrink-0 text-muted-foreground">{label}</span>
-        <span className="flex min-w-0 items-center gap-1 font-medium break-words text-link">
-          <span className="min-w-0 break-all text-right">{value}</span>
+    <div>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd>
+        <a
+          href={href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener" : undefined}
+          className="inline-flex min-h-8 items-center gap-1 rounded-sm break-all text-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          {value}
           {external ? (
             <>
-              <ArrowUpRight
-                aria-hidden="true"
-                strokeWidth={2}
-                className="size-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-              />
+              <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
               <span className="sr-only">(opens in a new tab)</span>
             </>
           ) : null}
-        </span>
-      </a>
-    </li>
+        </a>
+      </dd>
+    </div>
   );
 }

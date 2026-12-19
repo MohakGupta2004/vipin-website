@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation"
 
+import { coachingPages } from "@/lib/data/coaching"
 import { getCourse } from "@/lib/data/courses"
 import { isEnabled } from "@/lib/feature-flags"
 
@@ -43,7 +44,8 @@ export function OverlayHost() {
   return (
     <>
       <AppSignupPrompt config={APP_PROMPT} />
-      {!blocked && course && isEnabled("diagnosticSlideIn") && (
+      {/* Coaching pages (IFC, CIRE, LLQP) do not advertise the diagnostic that is not ready. */}
+      {!blocked && course && !coachingPages[course.slug] && isEnabled("diagnosticSlideIn") && (
         <DiagnosticSlideIn key={course.slug} courseCode={course.code} />
       )}
       {!blocked && isEnabled("exitIntentPopup") && <ExitIntentModal />}

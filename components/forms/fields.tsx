@@ -232,10 +232,12 @@ export function SelectField({
   options,
   placeholder = "Choose one",
   defaultValue = "",
+  onValueChange,
 }: BaseProps & {
   options: SelectOption[];
   placeholder?: string;
   defaultValue?: string;
+  onValueChange?: (value: string) => void;
 }) {
   const uid = React.useId();
   const id = `${uid}-${name}`;
@@ -255,6 +257,7 @@ export function SelectField({
           name={name}
           required={required}
           defaultValue={defaultValue}
+          onChange={onValueChange ? (e) => onValueChange(e.target.value) : undefined}
           className={cn(controlBase, controlHeight, "appearance-none pr-10")}
         >
           <option value="">{placeholder}</option>
@@ -368,7 +371,10 @@ export function ConsentCheckbox({
   privacyHref = "/privacy",
   required = false,
   error,
+  children,
 }: {
+  /** Replaces the default consent wording. */
+  children?: React.ReactNode;
   name?: string;
   privacyHref?: string;
   /** True only for forms whose sole purpose is email (newsletter). Others keep it optional. */
@@ -392,9 +398,13 @@ export function ConsentCheckbox({
           />
         </span>
         <span className="text-sm text-muted-foreground">
-          Yes, email me class dates, masterclass invitations and exam tips from{" "}
-          {siteConfig.legalName}. {required ? "" : "This is optional. "}You can unsubscribe at any time.
-          Contact: {siteConfig.contact.email}.{" "}
+          {children ?? (
+            <>
+              Yes, email me class dates, masterclass invitations and exam tips from{" "}
+              {siteConfig.legalName}. {required ? "" : "This is optional. "}You can unsubscribe at any time.
+              Contact: {siteConfig.contact.email}.
+            </>
+          )}{" "}
           <a href={privacyHref} className="font-medium text-link underline underline-offset-4">
             Privacy policy
           </a>

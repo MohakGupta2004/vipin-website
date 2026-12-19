@@ -118,6 +118,8 @@ export type UpcomingProgram = {
 /* ------------------------------------------------------------------ */
 
 export const LAST_REVIEWED = "2026-11-02";
+/** IFC, CIRE and LLQP: checked against the official pages for the coaching page update. */
+export const COACHING_REVIEWED = "2026-12-19";
 export const CIRO_EXAM_HUB =
   "https://www.ciro.ca/registered-individuals/proficiency/exam-hub";
 const FP_CANADA = "https://www.fpcanada.ca";
@@ -216,35 +218,47 @@ const ifc: Course = {
   tagline: "Understand mutual funds. Start with the client.",
   blurb: "Build a practical understanding of mutual funds, investment products and the responsibilities involved in serving clients.",
   summary:
-    "The IFC (Investment Funds in Canada) is a CSI course and exam on mutual funds. It covers the mutual fund marketplace, knowing your client, investment products and portfolios, fund analysis and selection, and ethics and suitability. The exam has 100 multiple-choice questions and lasts 3 hours. Vipin Garg teaches IFC in live online group classes.",
+    "Prepare for the Investment Funds in Canada (IFC) exam with live online coaching. I help you understand mutual funds, investment products, client needs, suitability and the reasoning behind exam-style questions.",
   whoFor: [
-    "Learners preparing for the IFC examination, including those exploring mutual fund and banking roles.",
-    "Learners who want to understand the reasoning behind each answer, not only the definitions",
+    "Candidates preparing for the IFC exam and exploring mutual fund or banking roles.",
+    "First-time candidates and those retaking the exam who want to build confidence and apply concepts.",
   ],
   topics: [
-    "Mutual fund marketplace",
-    "Knowing your client",
+    "The mutual fund marketplace",
+    "Understanding client needs (KYC)",
     "Investment products and portfolios",
-    "Fund analysis and selection",
-    "Ethics and suitability",
+    "How mutual funds work",
+    "Analyzing mutual funds",
+    "Alternative managed products",
+    "Fund evaluation and selection",
+    "Ethics, compliance and regulation",
   ],
   examFormat: { questions: "100 multiple-choice questions", duration: "3 hours" },
   officialUrl: "https://www.csi.ca/en/learning/courses/ifc/exam-credits",
   careerUse:
-    "The subject matter is relevant to mutual fund dealing and client-service roles in banking and investment services. Confirm the accepted proficiency and registration requirements with your intended employer.",
+    "The IFC is relevant to mutual fund dealing and client-facing roles in Canadian financial services. Confirm the accepted proficiency and registration requirements with your employer or regulator, based on your intended role.",
   practiceTests: "in-development",
   faqs: [
     faq(
       "What is the IFC exam?",
-      "The IFC is the exam for the Investment Funds in Canada course from CSI. It tests your understanding of mutual funds, client needs, fund selection, ethics and suitability.",
+      "It is CSI’s Investment Funds in Canada course examination, covering mutual funds, investment products, client needs and mutual fund regulation.",
     ),
     faq(
       "How many questions are on the IFC exam, and how long is it?",
-      "The IFC exam has 100 multiple-choice questions and lasts 3 hours. That is about 1 minute 48 seconds per question.",
+      "CSI lists 100 multiple-choice questions and three hours.",
     ),
-    includesFaq("IFC"),
-    registrationFaq("IFC"),
-    practiceFaq("IFC"),
+    faq(
+      "What does IFC coaching include?",
+      "Ten two-hour live classes, guided learning, revision notes, chapter practice tests, mock exams, recordings and learning app access.",
+    ),
+    faq(
+      "Is official IFC registration included in the coaching fee?",
+      "No. Enrol in the official IFC course and exam directly through CSI. My coaching is independent.",
+    ),
+    faq(
+      "When can I join the next IFC batch?",
+      "The batch card on this page shows the next start date, class times and registration status. Use its button to request registration or join the interest list, or select Talk to Vipin to discuss your needs.",
+    ),
   ],
   siblings: ["csc-1", "csc-2"],
   seo: {
@@ -255,7 +269,7 @@ const ifc: Course = {
   },
   cohorts: [],
   pricing: pricing(),
-  lastReviewed: LAST_REVIEWED,
+  lastReviewed: COACHING_REVIEWED,
 };
 
 const csc1: Course = {
@@ -392,38 +406,48 @@ const cire: Course = {
   tagline: "Build a strong foundation in Canadian securities regulation.",
   blurb: "Study the Canadian regulatory framework, professional conduct and core investment knowledge in the CIRE syllabus.",
   summary:
-    "The CIRE (Canadian Investment Regulatory Exam) is a CIRO proficiency exam on securities regulation and professional conduct. It covers the regulatory framework, client relationships, complaints and ethics, investment products, and trade execution and market integrity. The exam has 110 multiple-choice questions and lasts 2 hours. Vipin Garg teaches the CIRE in live online group classes.",
+    "Prepare for the Canadian Investment Regulatory Exam (CIRE) with live online coaching. I help you understand the regulatory framework, client relationships, investment products, market practices and how to apply these concepts in exam-style questions.",
   whoFor: [
-    "Candidates preparing for the CIRE under CIRO’s investment-dealer proficiency framework.",
-    "Learners who want to understand the reasoning behind each answer, not only the definitions",
+    "Candidates preparing for the CIRE under CIRO’s investment dealer proficiency framework.",
+    "Candidates who want structured coverage of all nine elements, with guided exam-style practice.",
   ],
   topics: [
-    "Regulatory framework",
-    "Client relationships",
-    "Complaints and ethics",
-    "Investment products",
-    "Trade execution and market integrity",
+    "Canadian securities regulation",
+    "Prospective client relationships",
+    "Scope of client relationships",
+    "Handling client complaints",
+    "Company and market analysis",
+    "Market integrity, execution and settlement",
+    "Securities, funds and managed investments",
+    "Derivatives",
+    "Ethics and conflicts of interest",
   ],
   examFormat: { questions: "110 multiple-choice questions", duration: "2 hours" },
-  officialUrl: CIRO_EXAM_HUB,
+  officialUrl: `${CIRO_EXAM_HUB}/canadian-investment-regulatory-exam-cire`,
   careerUse:
-    "The CIRE forms part of applicable investment representative and registered representative pathways under CIRO’s investment-dealer framework. The complete route depends on the approval category, applicable exemptions and dealer requirements.",
+    "The CIRE forms part of applicable investment dealer proficiency pathways. The additional exam, education, experience and training requirements depend on the approval category. Confirm the pathway with your employer and CIRO.",
   practiceTests: "in-development",
   faqs: [
     faq(
       "What is the CIRE exam?",
-      "The CIRE is a CIRO proficiency exam. It tests the Canadian regulatory framework, client relationships, complaints and ethics, investment products, and trade execution and market integrity.",
+      "It is a CIRO proficiency examination covering Canadian investment regulation, professional obligations, markets and investment products.",
     ),
     faq(
-      "How many questions are on the CIRE, and how long is it?",
-      "The CIRE has 110 multiple-choice questions and lasts 2 hours. That is about 65 seconds per question.",
+      "How many questions are on the CIRE exam, and how long is it?",
+      "CIRO lists 110 multiple-choice questions and two hours.",
     ),
     faq(
       "CIRE vs RSE: which one do I need?",
-      "The CIRE forms part of applicable investment representative and registered representative pathways. The RSE is the retail Registered Representative exam. Which you need depends on your approval category, exemptions and dealer requirements, so confirm with CIRO and your employer.",
+      "The required examinations depend on the intended investment dealer approval category. Review CIRO proficiency requirements and confirm with your employer.",
     ),
-    registrationFaq("CIRE"),
-    practiceFaq("CIRE"),
+    faq(
+      "Is official CIRE registration included in the coaching fee?",
+      "No. Exam enrolment and payment are separate through the official CIRO Exam Hub. Prep courses are optional.",
+    ),
+    faq(
+      "What does CIRE coaching include?",
+      "Nine two-hour live classes, element-based materials, practice tests, mock exams, class recordings and app access.",
+    ),
   ],
   siblings: ["rse", "ise", "derivatives"],
   seo: {
@@ -434,7 +458,7 @@ const cire: Course = {
   },
   cohorts: [],
   pricing: pricing(),
-  lastReviewed: LAST_REVIEWED,
+  lastReviewed: COACHING_REVIEWED,
 };
 
 const rse: Course = {
@@ -497,7 +521,7 @@ const rse: Course = {
 const llqp: Course = {
   slug: "llqp",
   code: "LLQP",
-  name: "Life Licence Qualification Program Preparation",
+  name: "Life Licence Qualification Program",
   area: "insurance",
   category: "Insurance",
   route: "/insurance/llqp",
@@ -506,43 +530,49 @@ const llqp: Course = {
   tagline: "Understand protection. Prepare to serve with confidence.",
   blurb: "Prepare for the life insurance, accident and sickness, segregated funds and ethics components of the LLQP.",
   summary:
-    "The LLQP (Life Licence Qualification Program) is the education and examination route to a life insurance licence in Canada. Preparation covers life insurance, accident and sickness insurance, segregated funds and annuities, ethics and professional practice, and client needs. Approved education, certification, provincial exams and licensing are separate. Vipin Garg teaches LLQP preparation in live online classes.",
+    "Prepare for the LLQP exams in Canada’s common law jurisdictions with live online coaching. I help you understand the concepts, apply them to exam-style questions, and build confidence across the four modules.",
   whoFor: [
-    "Learners preparing for LLQP assessments alongside their approved provider’s education and certification requirements.",
-    "Learners who want to understand the reasoning behind each answer, not only the definitions",
+    "Candidates completing their approved LLQP course or preparing for the licensing exams.",
+    "First-time candidates and those retaking a module who want to understand the reasoning behind the answers.",
   ],
   topics: [
     "Life insurance",
     "Accident and sickness insurance",
     "Segregated funds and annuities",
-    "Ethics and professional practice",
-    "Client needs",
+    "Ethics and professional practice (Common Law)",
   ],
   examFormat: {
     questions: "Modular examinations",
-    duration: "Requirements depend on province and provider",
+    duration: "75 minutes per module",
     notes:
-      "Confirm exam format and provincial requirements with your approved education provider and insurance regulator.",
+      "Life, A&S and segregated funds/annuities: 35 questions each. Ethics: 25. Each includes 5 unscored pilot questions.",
   },
-  officialUrl: "https://www.csi.ca/en/learning/course-catalogue",
+  officialUrl:
+    "https://www.insurancecouncilofbc.com/llqp/exam-information-and-registration/about-the-exam/in-person-exams/",
   careerUse:
     "LLQP knowledge supports preparation for life and health insurance careers. Becoming licensed involves approved education, provider certification, applicable provincial examinations and the requirements of the provincial insurance regulator.",
   practiceTests: "not-planned-yet",
   faqs: [
     faq(
       "What is the LLQP?",
-      "The LLQP is the Life Licence Qualification Program. It prepares you for a life insurance licence by covering life insurance, accident and sickness insurance, segregated funds and annuities, and ethics.",
+      "The Life Licence Qualification Program is the prerequisite education and exam pathway for life insurance licensing. Complete an approved course and certification, pass the required exams, and apply through your provincial or territorial insurance regulator.",
     ),
     faq(
-      "Does LLQP coaching make me licensed?",
-      "No. Becoming licensed involves approved education, provider certification, applicable provincial examinations and the requirements of your provincial insurance regulator. Coaching supports your understanding of the material.",
+      "Which LLQP modules does your coaching cover?",
+      "I teach the four Common Law modules: Life Insurance; Accident and Sickness Insurance; Segregated Funds and Annuities; and Ethics and Professional Practice (Common Law).",
     ),
     faq(
-      "Do you teach LLQP for Quebec?",
-      "Not yet. Quebec is not offered at the moment. Register your interest and we will tell you if that changes.",
+      "How does coaching fit with approved LLQP training?",
+      "My coaching supplements the required approved LLQP course and certification. Register with an approved provider for prerequisite education, and follow your regulator’s instructions for official examination registration. I am an independent exam preparation coach, not an approved LLQP course provider.",
     ),
-    includesFaq("LLQP"),
-    registrationFaq("LLQP"),
+    faq(
+      "What does LLQP coaching include?",
+      "The live group batch includes 11 two-hour classes, guided examples, revision notes, practice tests, mock exams, recorded sessions and access to the learning app.",
+    ),
+    faq(
+      "How can I join the next batch?",
+      "Select Talk to Vipin or Join Interest List and send your details. I will be in touch with the planned batch schedule, fee and registration information.",
+    ),
   ],
   siblings: ["ifc", "wme"],
   seo: {
@@ -553,7 +583,7 @@ const llqp: Course = {
   },
   cohorts: [],
   pricing: pricing(),
-  lastReviewed: LAST_REVIEWED,
+  lastReviewed: COACHING_REVIEWED,
 };
 
 const ise: Course = {

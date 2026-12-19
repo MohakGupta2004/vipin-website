@@ -1,6 +1,9 @@
 /**
  * Typed, validated loader for `config/feature-flags.json`.
  *
+ * The top banner is now edited in the LMS admin (Website › Top banner, see lib/data/banner-source.ts);
+ * `announcementBar` here is only used when the LMS cannot be reached.
+ *
  * The owner edits the JSON by hand. A typo or missing field must never break
  * the site, so every value is checked at load time and falls back to a safe
  * default. In development a console warning says what was wrong.

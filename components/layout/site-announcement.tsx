@@ -1,22 +1,26 @@
 import { GENERIC_BANNER, bannerCohort, cohortDateLabel, cohortTimingLabel } from "@/lib/data/batches"
+import { getLmsBanner } from "@/lib/data/banner-source"
+import { getCohorts } from "@/lib/data/batches-source"
 import { getAnnouncement } from "@/lib/feature-flags"
 
 import { AnnouncementBar } from "./announcement-bar"
 import type { Announcement } from "./announcement-state"
 
 /**
- * Server wrapper. Reads config/feature-flags.json; renders nothing when off or invalid.
+ * Server wrapper. The text comes from the LMS admin (Website › Top banner); when the LMS cannot be reached
+ * it falls back to config/feature-flags.json. Renders nothing when off or invalid.
  * With `"source": "cohorts"` the bar follows the client rule: it names a cohort only when it is
  * published, open and starts in the future ("Upcoming group classes · IFC · [date] · View Upcoming Batches");
  * otherwise it shows the neutral all-batches message. It never makes up a date.
  */
-export function SiteAnnouncement() {
-  const a = getAnnouncement()
+export async function SiteAnnouncement() {
+  const lms = await getLmsBanner()
+  const a = lms === undefined ? getAnnouncement() : lms
   if (!a) return null
 
   let announcement: Announcement
   if (a.source === "cohorts") {
-    const c = bannerCohort()
+    const c = bannerCohort(await getCohorts())
     announcement = c
       ? {
           id: `cohort-${c.id}-${c.start}`,

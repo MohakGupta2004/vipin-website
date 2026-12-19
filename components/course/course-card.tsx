@@ -12,7 +12,7 @@ const Muted = ({ children }: { children: React.ReactNode }) => (
 );
 
 /** Course card per DESIGN-DIRECTION §5.5. The title link stretches over the card. */
-export function CourseCard({ course }: { course: Course }) {
+export function CourseCard({ course, next, fee }: { course: Course; next?: string; fee?: string }) {
   const cohort = nextCohort(course);
   const price = lowestPrice(course);
   const exam = examSummary(course);
@@ -46,11 +46,11 @@ export function CourseCard({ course }: { course: Course }) {
         <dd>{course.status === "live-group" ? "Live online cohort" : "Instructor-led coaching"}</dd>
         <dt className="text-muted-foreground">Next</dt>
         <dd className="tabular-nums">
-          {cohort ? formatDate(cohort.startDate) : <Muted>Announced soon</Muted>}
+          {next ?? (cohort ? formatDate(cohort.startDate) : <Muted>Announced soon</Muted>)}
         </dd>
         <dt className="text-muted-foreground">Fee</dt>
         <dd className="tabular-nums">
-          {price !== null ? formatCad(price) : <Muted>Announced soon</Muted>}
+          {fee ?? (price !== null ? formatCad(price) : <Muted>Announced soon</Muted>)}
         </dd>
       </dl>
       <p className="mt-4 inline-flex items-center gap-1 text-[15px] font-medium text-link">

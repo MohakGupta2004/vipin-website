@@ -10,12 +10,15 @@ import {
   cohortDateLabel,
   cohortTimingLabel,
   courseFor,
+  registrationStatus,
+  sessionsLabel,
   statusDisplay,
   type Cohort,
   type CohortFormat,
 } from "@/lib/data/batches"
 import { cn } from "@/lib/utils"
 
+import { ScheduleDisclosure } from "./class-schedule"
 import { StatusPill, nudge, primaryPill, textLink } from "./ui"
 
 type FormatFilter = "all" | CohortFormat
@@ -177,8 +180,8 @@ function BatchRow({ cohort, index }: { cohort: Cohort; index: number }) {
   const s = statusDisplay(cohort)
   const specs = [
     { label: "Start date", value: cohortDateLabel(cohort), strong: Boolean(cohort.start) },
-    { label: "Class Schedule", value: cohortTimingLabel(cohort) },
-    { label: "Class Format", value: cohort.duration },
+    { label: "Class days & time", value: cohortTimingLabel(cohort) },
+    { label: "Sessions", value: sessionsLabel(cohort) },
   ]
   return (
     <li
@@ -230,7 +233,7 @@ function BatchRow({ cohort, index }: { cohort: Cohort; index: number }) {
             ))}
           </dl>
 
-          {cohort.tag ? <p className="mt-4 text-[0.8125rem] text-muted-foreground">{cohort.tag}</p> : null}
+          <p className="mt-4 text-[0.8125rem] text-muted-foreground">{registrationStatus(cohort)}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 xl:min-w-[12rem] xl:flex-col xl:items-end xl:gap-y-3">
@@ -244,6 +247,12 @@ function BatchRow({ cohort, index }: { cohort: Cohort; index: number }) {
             <ArrowUpRight aria-hidden="true" strokeWidth={2} className={cn("size-4", nudge)} />
           </Link>
         </div>
+
+        {cohort.showSchedule ? (
+          <div className="min-w-0 border-t border-black/[0.06] pt-2 xl:col-span-2 xl:col-start-2">
+            <ScheduleDisclosure cohort={cohort} linkable />
+          </div>
+        ) : null}
       </article>
     </li>
   )
@@ -362,23 +371,23 @@ export function BatchFinder({ cohorts }: { cohorts: Cohort[] }) {
             label="Schedule"
             value={format}
             onChange={setFormat}
-            className="sm:w-[26rem]"
+            className="sm:w-[28rem] sm:max-w-full"
             options={[
               { value: "all", label: "Any Schedule", short: "Any" },
               { value: "Weekday", label: "Weekday" },
               { value: "Weekend", label: "Weekend" },
-              { value: "TBA", label: "To Be Confirmed", short: "TBC" },
+              { value: "TBA", label: "TBA" },
             ]}
           />
           <Segmented
             label="Start date"
             value={status}
             onChange={setStatus}
-            className="sm:w-[22rem]"
+            className="sm:w-[24rem] sm:max-w-full"
             options={[
               { value: "all", label: "All Batches", short: "All" },
-              { value: "dated", label: "Confirmed dates", short: "Confirmed" },
-              { value: "tba", label: "Coming Soon" },
+              { value: "dated", label: "Date announced", short: "Announced" },
+              { value: "tba", label: "Coming soon" },
             ]}
           />
         </div>
@@ -387,7 +396,7 @@ export function BatchFinder({ cohorts }: { cohorts: Cohort[] }) {
       {/* Count + Reset share one line, so a hidden Reset never leaves a gap. */}
       <div className="mt-6 mb-3 flex min-h-10 items-center justify-between gap-4 px-1">
         <p className="text-sm text-muted-foreground" aria-live="polite">
-          {shown.length} upcoming {shown.length === 1 ? "batch" : "batches"}
+          {shown.length} {shown.length === 1 ? "batch" : "batches"}
           {filtered ? (shown.length === 1 ? " matches your filters" : " match your filters") : ""}
         </p>
         <button
@@ -415,11 +424,11 @@ export function BatchFinder({ cohorts }: { cohorts: Cohort[] }) {
         <div className="vg-rise rounded-panel sm:rounded-section bg-white px-6 py-16 text-center shadow-[0_0_0_1px_rgb(0_0_0/0.05)]">
           <p className="font-heading text-xl font-semibold tracking-[-0.02em] text-heading">No batches match these filters</p>
           <p className="mx-auto mt-2 max-w-[44ch] text-[0.9375rem] text-muted-foreground">
-            Don&apos;t see your preferred batch? Register your interest and we will email you when one opens.
+            Don&apos;t see your preferred batch? Join the interest list and we will email you when one opens.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
             <Link href="/contact" className={primaryPill()}>
-              Register Your Interest
+              Join the Interest List
               <ArrowUpRight aria-hidden="true" strokeWidth={2} className={cn("size-4", nudge)} />
             </Link>
             <button type="button" onClick={reset} className={textLink}>
