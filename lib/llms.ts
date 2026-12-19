@@ -4,6 +4,8 @@
  * Only confirmed values are emitted: null/placeholder fields are skipped.
  */
 import { courses, upcomingPrograms, type Course, type CourseArea } from "@/lib/data/courses"
+import { coachingPages } from "@/lib/data/coaching"
+import { courseCohort, fillClasses, type Cohort } from "@/lib/data/batches"
 import { siteFaqs } from "@/lib/data/faqs"
 import { absoluteUrl } from "@/lib/seo"
 import { siteConfig } from "@/lib/site-config"
@@ -85,7 +87,10 @@ export function buildLlmsTxt(): string {
   return out.join("\n") + "\n"
 }
 
-function courseSection(c: Course): string[] {
+function courseSection(c: Course, cohorts: Cohort[]): string[] {
+  const batch = courseCohort(cohorts, c.slug)
+  const sessions = batch?.numberOfSessions ?? coachingPages[c.slug]?.sessions ?? 10
+  const sessionHours = batch?.sessionHours ?? 2
   const out = [`### ${c.code}: ${c.name}`, "", `URL: ${absoluteUrl(c.route)}`, "", c.summary]
   if (c.whoFor.length) out.push("", "Who it is for:", ...c.whoFor.map((w) => `- ${w}`))
   if (c.topics.length) out.push("", "Topics covered:", ...c.topics.map((t) => `- ${t}`))
@@ -101,13 +106,13 @@ function courseSection(c: Course): string[] {
   }
   if (c.faqs.length) {
     out.push("", "FAQ:")
-    for (const f of c.faqs) out.push("", `Q: ${f.question}`, `A: ${f.answer}`)
+    for (const f of c.faqs) out.push("", `Q: ${f.question}`, `A: ${fillClasses(f.answer, sessions, sessionHours)}`)
   }
   out.push("", `Last reviewed: ${c.lastReviewed}`)
   return out
 }
 
-export function buildLlmsFullTxt(): string {
+export function buildLlmsFullTxt(cohorts: Cohort[]): string {
   const all = uniqueCourses()
   const out = header()
 
@@ -119,7 +124,7 @@ export function buildLlmsFullTxt(): string {
     const list = all.filter((c) => c.area === area)
     if (!list.length) continue
     out.push("", `## ${label}`, "", `Overview: ${absoluteUrl(path)}`)
-    for (const c of list) out.push("", ...courseSection(c))
+    for (const c of list) out.push("", ...courseSection(c, cohorts))
   }
 
   out.push("", "## Frequently asked questions", "")

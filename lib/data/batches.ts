@@ -18,7 +18,7 @@
  * - The top banner may feature a cohort only when published, status "open" and starting in the future;
  *   otherwise it uses the neutral all-batches message (see bannerCohort / GENERIC_BANNER).
  * - Unconfirmed cohorts collect interest only and never show a made-up date.
- * - Times are shown in the cohort's time zone with PT/ET written out.
+ * - Times are always shown in both PT and ET (ET = PT + 3 hours).
  */
 
 import { appUrl } from "@/lib/app-links"
@@ -316,16 +316,6 @@ export function cohortDateParts(c: Cohort): { weekday: string; day: string; mont
   return { weekday: part({ weekday: "long" }), day: String(d), month: part({ month: "long" }), year: String(y) }
 }
 
-const ZONE_ABBR: Record<string, string> = {
-  "America/Vancouver": "PT",
-  "America/Los_Angeles": "PT",
-  "America/Edmonton": "MT",
-  "America/Winnipeg": "CT",
-  "America/Toronto": "ET",
-  "America/Montreal": "ET",
-  "America/Halifax": "AT",
-}
-
 const to12h = (hhmm: string) => {
   const [h, m] = hhmm.split(":").map(Number)
   const suffix = h >= 12 ? "pm" : "am"
@@ -345,19 +335,43 @@ const shiftHours = (hhmm: string, hours: number) => {
   return `${String((h + hours + 24) % 24).padStart(2, "0")}:${String(m).padStart(2, "0")}`
 }
 
+/** Hours each zone is ahead of Pacific (Pacific = stored time - this). Unknown zones count as Pacific. */
+const HOURS_AHEAD_OF_PACIFIC: Record<string, number> = {
+  "America/Vancouver": 0,
+  "America/Los_Angeles": 0,
+  "America/Edmonton": 1,
+  "America/Winnipeg": 2,
+  "America/Toronto": 3,
+  "America/Montreal": 3,
+  "America/Halifax": 4,
+}
+
 /**
- * Class days/time. With a real start/end time: "Sat & Sun · 9–11 am PT / 12–2 pm ET" (Pacific times are
- * also written in Eastern, always 3 hours later); otherwise the cohort's own text.
+ * Class days/time. With a real start time: "Sat & Sun · 9–11 am PT / 12–2 pm ET". The stored times are
+ * converted to Pacific whatever the stored zone, and Eastern is always Pacific + 3 hours.
+ * Without a start time it is the cohort's own text.
  */
 export function cohortTimingLabel(c: Cohort): string {
   if (!c.startTime) return c.timing
-  const zone = ZONE_ABBR[tzOf(c)] ?? tzOf(c)
-  let time = `${timeRange(c.startTime, c.endTime)} ${zone}`
-  if (zone === "PT") {
-    time += ` / ${timeRange(shiftHours(c.startTime, 3), c.endTime && shiftHours(c.endTime, 3))} ET`
-  }
+  const ahead = HOURS_AHEAD_OF_PACIFIC[tzOf(c)] ?? 0
+  const pacificStart = shiftHours(c.startTime, -ahead)
+  const pacificEnd = c.endTime ? shiftHours(c.endTime, -ahead) : undefined
+  const easternStart = shiftHours(pacificStart, 3)
+  const easternEnd = pacificEnd ? shiftHours(pacificEnd, 3) : undefined
   const days = c.timing.split("·")[0].trim()
-  return `${days} · ${time}`
+  return `${days} · ${timeRange(pacificStart, pacificEnd)} PT / ${timeRange(easternStart, easternEnd)} ET`
+}
+
+/** "one-hour", "two-hour", "1.5-hour", "3-hour". */
+function hoursWord(hours: number): string {
+  if (hours === 1) return "one-hour"
+  if (hours === 2) return "two-hour"
+  return `${hours}-hour`
+}
+
+/** Replaces every "{classes}" in an FAQ answer with e.g. "10 two-hour live classes". */
+export function fillClasses(text: string, sessions: number, sessionHours: number): string {
+  return text.split("{classes}").join(`${sessions} ${hoursWord(sessionHours)} live classes`)
 }
 
 export type ClassSession = { number: number; date: string }

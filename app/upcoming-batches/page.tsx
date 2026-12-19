@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils"
 export const metadata: Metadata = buildMetadata({
   title: "Upcoming Batches: Live Group Exam Coaching",
   description:
-    "See upcoming live group batches for IFC, CIRE and LLQP with Vipin Garg. Choose a course, check the schedule and register your interest in a few steps.",
+    "See upcoming live group batches for IFC, CSC, CIRE, RSE and LLQP with Vipin Garg. Choose a course, check the schedule and register your interest in a few steps.",
   path: "/upcoming-batches",
 })
 

@@ -8,6 +8,7 @@ import { ArrowLink } from "@/components/ui/arrow-link"
 import { buttonVariants } from "@/components/ui/button"
 import {
   cohortTimingLabel,
+  fillClasses,
   contactHref,
   courseCohort,
   isRegistrationOpen,
@@ -110,6 +111,7 @@ export async function CoachingPage({ course: c, page }: { course: Course; page: 
   const cohorts = await getCohorts()
   const cohort = courseCohort(cohorts, c.slug)
   const batch = batchFacts(cohort, page)
+  const faqs = c.faqs.map((f) => ({ ...f, answer: fillClasses(f.answer, batch.sessions, batch.sessionHours) }))
   const href = (intent: EnquiryIntent) => contactHref(c.slug, cohort, intent)
 
   const main = batch.open
@@ -384,7 +386,7 @@ export async function CoachingPage({ course: c, page }: { course: Course; page: 
           </Section>
 
           <Section id="faq" title={`Common questions about the ${c.code}`}>
-            <FaqList items={c.faqs} />
+            <FaqList items={faqs} />
           </Section>
 
           <section aria-labelledby="next-h" className="scroll-mt-28">

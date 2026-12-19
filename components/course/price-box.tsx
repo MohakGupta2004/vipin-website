@@ -6,12 +6,12 @@ import Link from "next/link";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { buttonVariants } from "@/components/ui/button";
 import { ctaButton } from "@/components/forms/styles";
-import { nextCohort, type Course } from "@/lib/data/courses";
+import type { Course } from "@/lib/data/courses";
 import { appUrl } from "@/lib/app-links";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-import { formatCad, formatDate } from "./format";
+import { formatCad } from "./format";
 
 const quietLink =
   "group/link inline-flex min-h-11 items-center justify-center gap-0.5 rounded-md text-[0.9375rem] font-medium text-link transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -20,13 +20,13 @@ const quietLink =
  * Sticky price panel, Apple "buy" style. The study format is an iOS-style segmented control
  * built on real radio inputs (keyboard and screen readers work as before). Fees show "announced soon" until real.
  */
-export function PriceBox({ course }: { course: Course }) {
+/** `next` and `timing` are the LMS batch date and days & time labels; without them it says "Announced soon". */
+export function PriceBox({ course, next, timing }: { course: Course; next?: string; timing?: string }) {
   const uid = React.useId();
   const tiers = course.pricing.tiers;
   const [tierId, setTierId] = React.useState<string>(tiers[0].id);
   const tier = tiers.find((t) => t.id === tierId) ?? tiers[0];
   const index = Math.max(0, tiers.findIndex((t) => t.id === tierId));
-  const cohort = nextCohort(course);
   const signupHref = appUrl("signup", { campaign: `course-${course.slug}`, content: "price-box" });
 
   return (
@@ -95,19 +95,13 @@ export function PriceBox({ course }: { course: Course }) {
         <div className="flex justify-between gap-4 py-3">
           <dt className="text-muted-foreground">Next cohort</dt>
           <dd className="text-right text-heading tabular-nums">
-            {cohort ? formatDate(cohort.startDate) : <span className="text-muted-foreground">Announced soon</span>}
+            {next ? next : <span className="text-muted-foreground">Announced soon</span>}
           </dd>
         </div>
-        {cohort ? (
+        {timing ? (
           <div className="flex justify-between gap-4 py-3">
             <dt className="text-muted-foreground">Schedule</dt>
-            <dd className="text-right text-heading">{cohort.schedule}</dd>
-          </div>
-        ) : null}
-        {cohort?.seatsLeft !== undefined ? (
-          <div className="flex justify-between gap-4 py-3">
-            <dt className="text-muted-foreground">Seats</dt>
-            <dd className="text-right text-heading tabular-nums">{cohort.seatsLeft} left</dd>
+            <dd className="text-right text-heading">{timing}</dd>
           </div>
         ) : null}
         <div className="flex justify-between gap-4 py-3">

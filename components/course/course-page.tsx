@@ -5,7 +5,18 @@ import { JsonLd, courseLd } from "@/components/seo/json-ld"
 import { ArrowLink } from "@/components/ui/arrow-link"
 import { LeadForm } from "@/components/forms/lead-form"
 import { coachingPages } from "@/lib/data/coaching"
-import { getSiblings, nextCohort, type Course } from "@/lib/data/courses"
+import { getSiblings, type Course } from "@/lib/data/courses"
+import {
+  type Cohort,
+  cohortActionHref,
+  cohortDateLabel,
+  cohortTimingLabel,
+  courseCohort,
+  registrationStatus,
+  sessionsLabel,
+  statusDisplay,
+} from "@/lib/data/batches"
+import { getCohorts } from "@/lib/data/batches-source"
 import { appUrl } from "@/lib/app-links"
 import { siteConfig } from "@/lib/site-config"
 
@@ -30,6 +41,12 @@ import { IncludedList } from "./included-list"
 import { MobileCourseBar } from "./mobile-course-bar"
 import { VipinPhoto } from "./vipin-photo"
 import { PriceBox } from "./price-box"
+
+function siblingNext(x: Cohort | undefined): string | undefined {
+  if (!x) return undefined
+  if (x.start) return formatDate(x.start)
+  return x.dayLabel || undefined
+}
 
 const hubOf = (area: Course["area"]) =>
   area === "securities"
@@ -60,16 +77,18 @@ export type CoursePageProps = {
 }
 
 /** One template for every course page. Data-driven; unknown values render as "Announced soon". */
-export function CoursePage({ course }: CoursePageProps) {
+export async function CoursePage({ course }: CoursePageProps) {
   const coaching = coachingPages[course.slug]
   if (coaching) return <CoachingPage course={course} page={coaching} />
 
   const c = course
   const siblings = getSiblings(c)
-  const cohort = nextCohort(c)
+  const cohorts = await getCohorts()
+  const cohort = courseCohort(cohorts, c.slug)
   const price = lowestPrice(c)
   const feeLabel =
     price !== null ? `From ${formatCad(price)}` : "Fee announced soon"
+  const batchFee = cohort?.tuition ? formatCad(cohort.tuition) : feeLabel
   const body = examBody(c)
 
   const officialRows: FactRow[] = [
@@ -102,11 +121,16 @@ export function CoursePage({ course }: CoursePageProps) {
     { label: "Instructor", value: siteConfig.instructor.name },
     {
       label: "Next cohort",
-      value: cohort ? formatDate(cohort.startDate) : "Announced soon",
+      value: cohort ? cohortDateLabel(cohort) : "Announced soon",
       muted: !cohort,
     },
-    ...(cohort ? [{ label: "Schedule", value: cohort.schedule }] : []),
-    { label: "Fee", value: feeLabel, muted: price === null },
+    ...(cohort
+      ? [
+          { label: "Class days & time", value: cohortTimingLabel(cohort) },
+          { label: "Sessions", value: sessionsLabel(cohort) },
+        ]
+      : []),
+    { label: "Fee", value: batchFee, muted: price === null && !cohort?.tuition },
     {
       label: "Study formats",
       value: "Live and on-demand. Your offer confirms what is included.",
@@ -159,10 +183,7 @@ export function CoursePage({ course }: CoursePageProps) {
           name: `${c.name} (${c.code}) coaching`,
           description: c.summary,
           price: price ?? undefined,
-          cohorts: c.cohorts.map((x) => ({
-            startDate: x.startDate,
-            endDate: x.endDate,
-          })),
+          cohorts: cohort?.start ? [{ startDate: cohort.start }] : [],
         })}
       />
 
@@ -213,7 +234,11 @@ export function CoursePage({ course }: CoursePageProps) {
           aria-label="Fees and registration"
           className="vg-rise lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:self-start"
         >
-          <PriceBox course={c} />
+          <PriceBox
+            course={c}
+            next={cohort ? cohortDateLabel(cohort) : undefined}
+            timing={cohort ? cohortTimingLabel(cohort) : undefined}
+          />
         </aside>
 
         {/* Body */}
@@ -305,38 +330,46 @@ export function CoursePage({ course }: CoursePageProps) {
           </Section>
 
           <Section id="schedule" title={`When is the next ${c.code} class?`}>
-            {c.cohorts.length > 0 ? (
+            {cohort ? (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[28rem] border-collapse text-[15px]">
                   <thead>
                     <tr className="bg-[#f5f5f7] text-left">
                       <th scope="col" className="px-3 py-3 font-semibold">
+                        Batch
+                      </th>
+                      <th scope="col" className="px-3 py-3 font-semibold">
                         Start
                       </th>
                       <th scope="col" className="px-3 py-3 font-semibold">
-                        Schedule
+                        Days &amp; time
                       </th>
                       <th scope="col" className="px-3 py-3 font-semibold">
-                        Seats
+                        Sessions
+                      </th>
+                      <th scope="col" className="px-3 py-3 font-semibold">
+                        Status
                       </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {c.cohorts.map((x) => (
-                      <tr key={x.id} className="border-b border-black/[0.06]">
-                        <td className="px-3 py-3 tabular-nums">
-                          {formatDate(x.startDate)}
-                        </td>
-                        <td className="px-3 py-3">{x.schedule}</td>
-                        <td className="px-3 py-3 tabular-nums">
-                          {x.seatsLeft !== undefined
-                            ? `${x.seatsLeft} left`
-                            : "—"}
-                        </td>
-                      </tr>
-                    ))}
+                    <tr className="border-b border-black/[0.06]">
+                      <td className="px-3 py-3">{cohort.title}</td>
+                      <td className="px-3 py-3 tabular-nums">{cohortDateLabel(cohort)}</td>
+                      <td className="px-3 py-3">{cohortTimingLabel(cohort)}</td>
+                      <td className="px-3 py-3">{sessionsLabel(cohort)}</td>
+                      <td className="px-3 py-3">{registrationStatus(cohort)}</td>
+                    </tr>
                   </tbody>
                 </table>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  <ArrowLink href={cohortActionHref(cohort)}>
+                    {statusDisplay(cohort).action}
+                  </ArrowLink>
+                  <ArrowLink href="/upcoming-batches">
+                    See all upcoming batches
+                  </ArrowLink>
+                </div>
               </div>
             ) : (
               <div className="max-w-[68ch]">
@@ -411,7 +444,7 @@ export function CoursePage({ course }: CoursePageProps) {
               </p>
               <CourseGrid className="mt-6 sm:grid-cols-2 lg:grid-cols-2">
                 {siblings.slice(0, 2).map((s) => (
-                  <CourseCard key={s.slug} course={s} />
+                  <CourseCard key={s.slug} course={s} next={siblingNext(courseCohort(cohorts, s.slug))} />
                 ))}
               </CourseGrid>
             </section>
@@ -428,7 +461,7 @@ export function CoursePage({ course }: CoursePageProps) {
 
       <MobileCourseBar
         code={c.code}
-        feeLabel={feeLabel}
+        feeLabel={batchFee}
         href={appUrl("signup", {
           campaign: `course-${c.slug}`,
           content: "mobile-bar",

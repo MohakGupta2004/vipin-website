@@ -249,7 +249,7 @@ const ifc: Course = {
     ),
     faq(
       "What does IFC coaching include?",
-      "Ten two-hour live classes, guided learning, revision notes, chapter practice tests, mock exams, recordings and learning app access.",
+      "{classes}, guided learning, revision notes, chapter practice tests, mock exams, recordings and learning app access.",
     ),
     faq(
       "Is official IFC registration included in the coaching fee?",
@@ -446,7 +446,7 @@ const cire: Course = {
     ),
     faq(
       "What does CIRE coaching include?",
-      "Nine two-hour live classes, element-based materials, practice tests, mock exams, class recordings and app access.",
+      "{classes}, element-based materials, practice tests, mock exams, class recordings and app access.",
     ),
   ],
   siblings: ["rse", "ise", "derivatives"],
@@ -567,7 +567,7 @@ const llqp: Course = {
     ),
     faq(
       "What does LLQP coaching include?",
-      "The live group batch includes 11 two-hour classes, guided examples, revision notes, practice tests, mock exams, recorded sessions and access to the learning app.",
+      "The live group batch includes {classes}, guided examples, revision notes, practice tests, mock exams, recorded sessions and access to the learning app.",
     ),
     faq(
       "How can I join the next batch?",
